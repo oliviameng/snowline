@@ -1,18 +1,33 @@
-# Snowline — Palisades Tahoe 3D Physics Lab
+# Snowline
 
-Interactive, zero-dependency browser physics sandbox modeling **wind-loading shelter (Winstral Sx)** and **depth-averaged avalanche runout (Voellmy–Salm)** on real **14.8 m USGS terrain** at Palisades Tahoe.
+Explore how wind direction and snow friction change where snow may collect and how far a simulated avalanche travels on a 3D map of Palisades Tahoe.
 
-Built as a hands-on evaluation of **GPT-6.3 Astra** on deterministic physical simulation — contrasting verifiable physics solvers against generative AI video/animation.
+![Two KT-22 simulations at 120 seconds. Mean travel was 451 m for Sierra dense and 767 m for Dry flowing. Both were still moving.](./snowline.jpg)
 
-> **Safety boundary:** Illustrative physics sandbox for education and terrain briefings only. This model captures terrain geometry, upwind shelter, and depth-averaged friction — it **cannot** detect buried weak layers, snowpack stability, or declare any slope safe. Never use for operational or backcountry safety decisions.
+**[Launch interactive demo →](https://oliviameng.github.io/snowline/)** · No install required. Best on desktop.
 
----
+If you find this experiment useful, **star the repository** to follow future iterations.
 
-## Live Demo (Zero Build)
+1. In **Physics Lab**, choose **KT-22 · GS Gully**. Keep the radius at 35 m and depth at 1.2 m.
+2. Play **Sierra dense**, then switch to **Dry flowing**. Compare the tracks and the mean path under **Vertical drop**.
+3. Change the wind direction and watch which slopes the terrain shelters.
 
-Open `index.html` directly in any modern browser, or enable **GitHub Pages** (`Settings → Pages → Deploy from branch → main / root`) to host it live with zero build step.
+**Educational simulation only.** The elevation data is real. The release is hypothetical. Snowline cannot assess stability, predict a release, or guide travel or rescue decisions.
 
----
+## What changed at KT-22?
+
+The mean distance traveled by the simulated snow differed by **316 m** after 120 seconds. Both runs reached the time limit with some material still moving. A mean path measures travel along the terrain. It does not mark a final stopping point or the edge of a hazard zone.
+
+Same start cell `[468, 361]`, 32.7° slope, 161 parcels and release geometry in both runs.
+
+| Flow preset | Peak speed | Mean path at 120 s | Volume still active |
+| --- | ---: | ---: | ---: |
+| Sierra dense (μ 0.30, ξ 850 m/s²) | 22.0 m/s | 451 m | 2.45% |
+| Dry flowing (μ 0.19, ξ 1800 m/s²) | 29.5 m/s | 767 m | 4.58% |
+
+## How it works
+
+Winstral Sx samples the upwind horizon to estimate shelter. A depth-averaged Voellmy–Salm solver follows snow parcels downslope with friction and velocity-dependent drag. The historical incident layer is separate from these simulations.
 
 ## What's Inside
 
@@ -24,32 +39,13 @@ Open `index.html` directly in any modern browser, or enable **GitHub Pages** (`S
 
 ---
 
-## Reproduce the 10/10 Physics Audit Locally
+## Check the solver
 
-Requires Node.js 18+:
-
-```bash
-node verify.mjs
-```
-
-Expected output: **10/10 PASSED** — including `100.00%` mass conservation and `0.035%–0.22%` error against the closed-form Voellmy terminal velocity on a 35° ramp.
-
----
-
-## Verified Benchmarks (KT-22 GS Gully · 32.7° · 35 m radius · 1.2 m slab)
-
-Same terrain cell (`[468, 361]`), same 161 parcels — only snowpack rheology changes:
-
-| Rheology Preset | Parameters | Peak Speed | Mean Path | Vertical Drop | Mass Conserved |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Sierra dense** (heavy/cohesive) | μ = 0.30, ξ = 850 m/s² | **22.0 m/s** (49 mph) | **451 m** | **197 m** | **100.00%** |
-| **Dry flowing** (cold powder) | μ = 0.19, ξ = 1800 m/s² | **29.5 m/s** (66 mph) | **767 m** (+316 m) | **302 m** (+105 m) | **100.00%** |
-
----
+Run `node verify.mjs` with Node.js 18+. The ten synthetic checks cover terminal speed, conservation, wind shelter and other numerical behavior. Passing them leaves the question of field accuracy open.
 
 ## Public Data Sources
 
-- **Terrain:** USGS 3DEP 14.8 m Digital Elevation Model (`768 × 649` grid, `498,432` cells)
+- **Terrain:** USGS 3DEP 14.8 m Digital Elevation Model
 - **Snowpack:** NRCS SNOTEL Station 784 (Palisades Tahoe, 8,017 ft)
 - **Storm archive:** Open-Meteo historical hourly elevation forecasts (2,500 m / 1,900 m)
 - **Lifts & landmarks:** OpenStreetMap / OpenSkiMap contributors
@@ -66,3 +62,4 @@ Same terrain cell (`[468, 361]`), same 161 parcels — only snowpack rheology ch
 ## License
 
 MIT — see `LICENSE`.
+
