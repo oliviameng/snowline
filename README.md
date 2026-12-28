@@ -14,6 +14,10 @@ If you find this experiment useful, **star the repository** to follow future ite
 
 **Educational simulation only.** The elevation data is real. The release is hypothetical. Snowline cannot assess stability, predict a release, or guide travel or rescue decisions.
 
+## 14-day snowfall flyover
+
+[Download the 30-second 1080p video](https://github.com/oliviameng/snowline/releases/download/snowfall-outlook-2026-12-28/Snowline-14-days-web.mp4) for a 3D look at forecast snowfall from San Francisco to Lake Tahoe. The film visualizes the Dec. 28, 2026 NOAA GFS run via [Open-Meteo](https://open-meteo.com/en/docs/single-runs-api), which projected 11.8 ft of cumulative new snowfall at Donner Pass through Jan. 10, 2027 at 4 p.m. PST. The vertical scale is exaggerated, and week two carries greater uncertainty. The [release notes](https://github.com/oliviameng/snowline/releases/tag/snowfall-outlook-2026-12-28) include the data sources and interpretation.
+
 ## What changed at KT-22?
 
 The mean distance traveled by the simulated snow differed by **316 m** after 120 seconds. Both runs reached the time limit with some material still moving. A mean path measures travel along the terrain. It does not mark a final stopping point or the edge of a hazard zone.
